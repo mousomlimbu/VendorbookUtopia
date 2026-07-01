@@ -1,0 +1,1074 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,system-ui,sans-serif);background:#f0f6fc;color:#1e293b;font-size:13px}
+:root{--bd:#0a3d6b;--bm:#185FA5;--bl:#378ADD;--bp:#B5D4F4;--bg:#E6F1FB;--bf:#f0f6fc;--rm:#A32D2D;--rb:#FCEBEB;--rp:#F7C1C1;--g1:#f8fafc;--g2:#e2e8f0;--g4:#94a3b8;--g6:#475569;--g8:#1e293b}
+.nav{background:var(--bd);display:flex;align-items:stretch}
+.nav-brand{padding:0 14px;display:flex;align-items:center;gap:7px;color:#fff;font-size:13px;font-weight:500;border-right:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.nav-brand i{font-size:17px;color:var(--bp)}
+.nav-tabs{display:flex;flex:1;overflow-x:auto}
+.nt{padding:0 12px;display:flex;align-items:center;gap:5px;color:rgba(255,255,255,.6);font-size:11px;cursor:pointer;border-bottom:3px solid transparent;height:48px;transition:all .15s;white-space:nowrap}
+.nt:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nt.active{color:#fff;border-bottom-color:var(--bp);background:rgba(255,255,255,.08)}
+.nt i{font-size:14px}
+.pg{display:none;padding:1.1rem;max-width:980px;margin:0 auto}
+.pg.active{display:block}
+.pt{font-size:16px;font-weight:500;color:var(--bd);margin-bottom:1rem;display:flex;align-items:center;gap:7px}
+.pt i{font-size:17px;color:var(--bm)}
+.card{background:#fff;border:1px solid var(--bp);border-radius:12px;overflow:hidden;margin-bottom:1rem}
+.ch{background:var(--bd);padding:11px 16px;display:flex;align-items:center;justify-content:space-between}
+.ch-t{color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;gap:6px}
+.ch-t i{font-size:14px;color:var(--bp)}
+.cb{padding:14px 16px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;align-items:end}
+.fl{font-size:10px;font-weight:500;color:var(--bd);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.fi{width:100%;height:35px;border:1.5px solid var(--bp);border-radius:8px;padding:0 10px;font-size:12px;color:var(--g8);background:#fff;outline:none;transition:border .15s}
+.fi:focus{border-color:var(--bm);box-shadow:0 0 0 3px var(--bg)}
+.fi::placeholder{color:var(--g4)}
+select.fi{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23185FA5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:26px}
+.btn{height:33px;padding:0 13px;border-radius:8px;font-size:11px;font-weight:500;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
+.btn-p{background:var(--bm);color:#fff}.btn-p:hover{background:var(--bd)}
+.btn-o{background:#fff;color:var(--bm);border:1.5px solid var(--bm)}.btn-o:hover{background:var(--bg)}
+.btn-g{background:#fff;color:var(--g6);border:1.5px solid var(--g2)}.btn-g:hover{background:var(--g1)}
+.btn-d{background:var(--rb);color:var(--rm);border:1px solid var(--rp)}.btn-d:hover{background:var(--rp)}
+.btn-xl{background:#0F6E56;color:#fff}.btn-xl:hover{background:#085041}
+.btn-pdf{background:#993C1D;color:#fff}.btn-pdf:hover{background:#712B13}
+.btn-sm{height:27px;padding:0 10px;font-size:11px;border-radius:6px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem}
+.mc{background:#fff;border-radius:10px;padding:12px 14px;border:1px solid var(--bp);position:relative;overflow:hidden}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.mc.tot::before{background:var(--bm)}.mc.pd::before{background:#185FA5}.mc.up::before{background:var(--rm)}
+.ml{font-size:10px;font-weight:500;color:var(--g4);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.mv{font-size:19px;font-weight:500}
+.mv.tot{color:var(--bd)}.mv.pd{color:#185FA5}.mv.up{color:var(--rm)}
+.ms{font-size:10px;color:var(--g4);margin-top:2px}
+.fbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.tp{padding:3px 11px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:1.5px solid var(--bp);background:#fff;color:var(--bm);transition:all .15s}
+.tp.active{background:var(--bm);color:#fff;border-color:var(--bm)}
+.fi-sm{height:28px;border:1.5px solid var(--bp);border-radius:7px;padding:0 8px;font-size:11px;color:var(--g8);outline:none;background:#fff;width:140px}
+.fi-sm:focus{border-color:var(--bm)}
+select.fi-sm{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23185FA5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center;padding-right:22px}
+.dblk{margin-bottom:8px;border:1px solid var(--bp);border-radius:10px;overflow:hidden}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:var(--bg);cursor:pointer;user-select:none}
+.dh:hover{background:var(--bp)}
+.dlw{display:flex;align-items:center;gap:6px}
+.dl{font-size:12px;font-weight:500;color:var(--bd)}
+.dc{font-size:10px;color:var(--bl);background:#fff;border:1px solid var(--bp);border-radius:10px;padding:1px 7px}
+.dbadges{display:flex;gap:5px;align-items:center}
+.db{font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;display:inline-flex;align-items:center;gap:3px}
+.db-p{background:#fff;color:#185FA5;border:1px solid var(--bp)}
+.db-u{background:#fff;color:var(--rm);border:1px solid var(--rp)}
+.chev{font-size:14px;color:var(--bm);transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+.tw{overflow-x:auto;background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{font-size:10px;font-weight:500;color:var(--g4);text-align:left;padding:7px 11px;border-bottom:1px solid var(--g2);text-transform:uppercase;letter-spacing:.04em;background:var(--g1);white-space:nowrap}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl td{padding:7px 11px;border-bottom:1px solid #f1f5f9;color:var(--g8);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr.pr{background:#f5faff}.tbl tr.ur{background:#fef9f9}
+.tbl tr:hover{filter:brightness(.97)}
+.sp{display:inline-block;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:500}
+.sp-p{background:var(--bg);color:#185FA5}.sp-u{background:var(--rb);color:var(--rm)}
+.df{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:7px 11px;background:var(--g1);border-top:1px solid var(--g2)}
+.dfi{display:flex;align-items:center;justify-content:space-between;padding:5px 9px;border-radius:7px}
+.dfi-p{background:var(--bg);border:1px solid var(--bp)}.dfi-u{background:var(--rb);border:1px solid var(--rp)}
+.dfl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.dfi-p .dfl{color:#185FA5}.dfi-u .dfl{color:var(--rm)}
+.dfv{font-size:12px;font-weight:500}
+.dfi-p .dfv{color:var(--bd)}.dfi-u .dfv{color:#791F1F}
+.no-data{text-align:center;padding:1.8rem;color:var(--g4);font-size:12px}
+.no-data i{font-size:26px;display:block;margin-bottom:6px;color:var(--bp)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px}
+.vc{background:#fff;border:1.5px solid var(--bp);border-radius:10px;padding:13px;display:flex;align-items:center;gap:9px}
+.va{width:38px;height:38px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0}
+.vi{flex:1;min-width:0}
+.vn{font-size:12px;font-weight:500;color:var(--bd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs{font-size:10px;color:var(--g4);margin-top:2px}
+.vd-btn{background:none;border:none;cursor:pointer;color:var(--g4);font-size:14px;padding:3px;border-radius:5px}
+.vd-btn:hover{color:var(--rm);background:var(--rb)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ic{background:#fff;border:1.5px solid var(--bp);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:9px}
+.ic-icon{width:36px;height:36px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--bm);font-size:18px;flex-shrink:0}
+.ic-info{flex:1;min-width:0}
+.ic-name{font-size:12px;font-weight:500;color:var(--bd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-sub{font-size:10px;color:var(--g4);margin-top:2px}
+.ic-cat{display:inline-block;font-size:10px;padding:1px 7px;border-radius:10px;background:var(--bg);color:var(--bm);border:1px solid var(--bp);margin-top:3px}
+.stbl-wrap{background:#fff;border-radius:10px;border:1px solid var(--bp);overflow:hidden}
+.stbl{width:100%;border-collapse:collapse;font-size:12px}
+.stbl th{font-size:10px;font-weight:500;color:#fff;padding:9px 12px;background:var(--bm);text-align:left;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.stbl th.r{text-align:right}
+.stbl td{padding:8px 12px;border-bottom:1px solid #f1f5f9;color:var(--g8)}
+.stbl td.r{text-align:right}
+.stbl tr:last-child td{border-bottom:none}
+.stbl tr:nth-child(even){background:var(--bf)}
+.stbl .tr-tot{background:var(--bg)!important;font-weight:500}
+.stbl .tr-tot td{color:var(--bd);border-top:1.5px solid var(--bp)}
+.vtbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+.vtbl th{font-size:10px;font-weight:500;color:var(--g4);padding:6px 10px;border-bottom:1px solid var(--g2);text-align:left;background:var(--g1)}
+.vtbl th.r{text-align:right}
+.vtbl td{padding:6px 10px;border-bottom:1px solid #f1f5f9;color:var(--g8)}
+.vtbl td.r{text-align:right}
+.vtbl tr:last-child td{border-bottom:none}
+.edit-row{background:#fffbeb!important}
+.ei{height:25px;border:1.5px solid var(--bp);border-radius:5px;padding:0 6px;font-size:11px;color:var(--g8);background:#fff;outline:none;width:100%}
+.ei:focus{border-color:var(--bm)}
+select.ei{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 24 24' fill='none' stroke='%23185FA5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 5px center;padding-right:18px;cursor:pointer}
+.toast{position:absolute;top:-60px;right:16px;background:var(--bd);color:#fff;padding:7px 14px;border-radius:8px;font-size:12px;transition:top .3s;z-index:999}
+.toast.show{top:10px}
+.exp-bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.sum-vcard{background:#fff;border:1px solid var(--bp);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.sum-vhead{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:var(--bg)}
+.sum-vname{font-size:12px;font-weight:500;color:var(--bd);display:flex;align-items:center;gap:6px}
+.sum-vbadges{display:flex;gap:5px}
+.cat-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500;border:1px solid var(--bp);background:var(--bg);color:var(--bm);cursor:pointer;margin:2px}
+.cat-badge.active{background:var(--bm);color:#fff;border-color:var(--bm)}
+
+/* LEDGER */
+.ledger-wrap{display:grid;grid-template-columns:280px 1fr;gap:12px;align-items:start}
+@media(max-width:660px){.ledger-wrap{grid-template-columns:1fr}}
+.lvc{background:#fff;border:1.5px solid var(--bp);border-radius:10px;padding:13px;margin-bottom:8px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.lvc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--bm);border-radius:2px 0 0 2px}
+.lvc.due::before{background:var(--rm)}
+.lvc:hover{border-color:var(--bm);box-shadow:0 2px 10px rgba(24,95,165,.12)}
+.lvc.sel{border-color:var(--bm);background:var(--bg)}
+.lvc.sel.due{background:#fff5f5;border-color:var(--rm)}
+.lvc-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.lvc-av{width:36px;height:36px;border-radius:50%;background:var(--bd);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lvc-av.due{background:var(--rm)}
+.lvc-name{font-size:12px;font-weight:500;color:var(--bd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvc-contact{font-size:10px;color:var(--g4);margin-top:1px}
+.lvc-nums{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
+.lvc-num{padding:4px 7px;border-radius:6px;text-align:center}
+.lvc-num.p{background:var(--bg);border:1px solid var(--bp)}
+.lvc-num.u{background:var(--rb);border:1px solid var(--rp)}
+.lvc-num-val{font-size:11px;font-weight:500}
+.lvc-num.p .lvc-num-val{color:#185FA5}
+.lvc-num.u .lvc-num-val{color:var(--rm)}
+.lvc-num-lbl{font-size:9px;color:var(--g4);text-transform:uppercase}
+.lvc-prog{height:4px;background:var(--g2);border-radius:3px;overflow:hidden;margin-top:2px}
+.lvc-prog-fill{height:100%;background:#185FA5;border-radius:3px}
+.lvc-btns{display:flex;gap:5px;margin-top:7px;padding-top:7px;border-top:1px solid var(--g2)}
+/* edit form inside vendor card */
+.vedit{display:none;background:var(--bf);border-radius:7px;padding:10px;margin-top:8px;border:1px solid var(--bp)}
+.vedit.show{display:block}
+.vedit-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+/* ledger right panel */
+.ldh{background:var(--bd);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ldh-l{display:flex;align-items:center;gap:10px}
+.ldh-av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ldh-name{font-size:14px;font-weight:500;color:#fff}
+.ldh-sub{font-size:10px;color:var(--bp);margin-top:2px}
+.ldh-stats{display:flex;gap:8px;flex-wrap:wrap}
+.ldh-s{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:7px;padding:6px 12px;text-align:center}
+.ldh-sv{font-size:13px;font-weight:500;color:#fff}
+.ldh-sv.due{color:#FCA5A5}
+.ldh-sl{font-size:9px;color:var(--bp);text-transform:uppercase;margin-top:1px}
+.l-fbar{padding:9px 14px;background:var(--g1);border-bottom:1px solid var(--g2);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.bill-row{display:flex;align-items:center;padding:9px 14px;border-bottom:1px solid #f1f5f9;gap:8px;transition:background .1s}
+.bill-row:last-child{border-bottom:none}
+.bill-row.pr{background:#f5faff}.bill-row.ur{background:#fef9f9}
+.bill-date{font-size:10px;color:var(--g4);width:80px;flex-shrink:0}
+.bill-item{flex:1;min-width:0}
+.bill-iname{font-size:12px;font-weight:500;color:var(--g8)}
+.bill-imeta{font-size:10px;color:var(--g4);margin-top:1px}
+.bill-amt{font-size:12px;font-weight:500;width:85px;text-align:right;flex-shrink:0;margin-right:8px}
+.bill-st{width:80px;flex-shrink:0;text-align:center}
+.bill-acts{display:flex;gap:4px;flex-shrink:0}
+.ledger-foot{background:var(--bg);padding:9px 14px;display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid var(--bp)}
+.ledger-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;color:var(--g4);text-align:center}
+.ledger-empty i{font-size:44px;color:var(--bp);margin-bottom:10px;display:block}
+</style>
+
+<h2 style="position:absolute;left:-9999px">VendorBook — vendor purchase tracker with items, edit, summary and export</h2>
+
+<div style="position:relative">
+<div class="toast" id="toast"></div>
+<div class="nav">
+  <div class="nav-brand"><i class="ti ti-building-store" aria-hidden="true"></i>VendorBook</div>
+  <div class="nav-tabs">
+    <div class="nt active" onclick="goPage('entries',this)"><i class="ti ti-list-check" aria-hidden="true"></i>Entries</div>
+    <div class="nt" onclick="goPage('ledger',this)"><i class="ti ti-book" aria-hidden="true"></i>Vendor Ledger</div>
+    <div class="nt" onclick="goPage('summary',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i>Date summary</div>
+    <div class="nt" onclick="goPage('items',this)"><i class="ti ti-meat" aria-hidden="true"></i>Items</div>
+    <div class="nt" onclick="goPage('vendors',this)"><i class="ti ti-users" aria-hidden="true"></i>Vendors</div>
+  </div>
+</div>
+
+<!-- ENTRIES PAGE -->
+<div class="pg active" id="page-entries">
+  <div class="pt"><i class="ti ti-list-check" aria-hidden="true"></i>Purchase entries</div>
+  <div class="metrics" id="gmetrics"></div>
+  <div class="card">
+    <div class="ch"><div class="ch-t"><i class="ti ti-plus-circle" aria-hidden="true"></i>Add new purchase</div></div>
+    <div class="cb">
+      <div class="fg">
+        <div><label class="fl">Date</label><input type="date" id="inp-date" class="fi"></div>
+        <div><label class="fl">Vendor</label><select id="inp-vendor" class="fi"><option value="">-- Select vendor --</option></select></div>
+        <div><label class="fl">Item</label><select id="inp-item" class="fi"><option value="">-- Select item --</option></select></div>
+        <div><label class="fl">Quantity</label><input type="number" id="inp-qty" class="fi" placeholder="0" min="0" step="any"></div>
+        <div><label class="fl">Rate (₹)</label><input type="number" id="inp-rate" class="fi" placeholder="0.00" min="0" step="any"></div>
+        <div><label class="fl">Amount (₹)</label><input type="number" id="inp-amount" class="fi" placeholder="Auto / override" step="any"></div>
+        <div><label class="fl">Status</label><select id="inp-status" class="fi"><option value="paid">Paid</option><option value="unpaid">Unpaid</option></select></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn btn-p" onclick="addEntry()" style="width:100%"><i class="ti ti-plus" aria-hidden="true"></i>Add entry</button></div>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--g2);display:flex;align-items:center;gap:8px">
+        <span style="font-size:11px;color:var(--g4)">Item not in list?</span>
+        <button class="btn btn-o btn-sm" onclick="goPage('items',document.querySelectorAll('.nt')[2])"><i class="ti ti-plus" aria-hidden="true"></i>Create new item</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch">
+      <div class="ch-t"><i class="ti ti-table" aria-hidden="true"></i>All records</div>
+      <div class="exp-bar">
+        <button class="btn btn-xl btn-sm" onclick="exportExcel('all')"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>Excel</button>
+        <button class="btn btn-pdf btn-sm" onclick="exportPDF('all')"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>PDF</button>
+      </div>
+    </div>
+    <div class="cb" style="padding-bottom:8px">
+      <div class="fbar">
+        <span style="font-size:11px;color:var(--g6);font-weight:500">Status:</span>
+        <button class="tp active" onclick="setF('all',this)">All</button>
+        <button class="tp" onclick="setF('paid',this)">Paid</button>
+        <button class="tp" onclick="setF('unpaid',this)">Unpaid</button>
+        <select class="fi-sm" id="fv" onchange="renderEntries()"><option value="">All vendors</option></select>
+        <select class="fi-sm" id="fi2" onchange="renderEntries()"><option value="">All items</option></select>
+        <input type="date" class="fi-sm" id="fd" style="width:132px" onchange="renderEntries()">
+        <button class="btn btn-g btn-sm" onclick="clrF()"><i class="ti ti-x" aria-hidden="true"></i>Clear</button>
+      </div>
+    </div>
+    <div id="records"></div>
+  </div>
+</div>
+
+<!-- LEDGER PAGE -->
+<div class="pg" id="page-ledger">
+  <div class="pt"><i class="ti ti-book" aria-hidden="true"></i>Vendor Ledger</div>
+  <div class="metrics" id="lmetrics"></div>
+  <div class="ledger-wrap">
+    <div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;align-items:center">
+        <input class="fi-sm" id="lsearch" placeholder="Search vendor…" style="flex:1;width:auto" oninput="renderLedgerList()">
+        <button class="tp" id="lf-all" onclick="setLF('all')" style="padding:3px 9px">All</button>
+        <button class="tp" id="lf-due" onclick="setLF('due')" style="padding:3px 9px">Has due</button>
+      </div>
+      <div id="ledger-list"></div>
+    </div>
+    <div id="ledger-detail">
+      <div class="ledger-empty"><i class="ti ti-book-2" aria-hidden="true"></i><div style="font-size:12px;font-weight:500;color:var(--g6);margin-bottom:4px">No vendor selected</div><div style="font-size:11px">Click a vendor on the left to view their ledger</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY PAGE -->
+<div class="pg" id="page-summary">
+  <div class="pt"><i class="ti ti-chart-bar" aria-hidden="true"></i>Date-wise vendor summary</div>
+  <div class="metrics" id="smetrics"></div>
+  <div class="card">
+    <div class="ch">
+      <div class="ch-t"><i class="ti ti-filter" aria-hidden="true"></i>Filter</div>
+      <div class="exp-bar">
+        <button class="btn btn-xl btn-sm" onclick="exportExcel('summary')"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>Export Excel</button>
+        <button class="btn btn-pdf btn-sm" onclick="exportPDF('summary')"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>Export PDF</button>
+      </div>
+    </div>
+    <div class="cb">
+      <div class="fg" style="grid-template-columns:repeat(auto-fit,minmax(128px,1fr))">
+        <div><label class="fl">From date</label><input type="date" id="sf" class="fi" onchange="renderSummary()"></div>
+        <div><label class="fl">To date</label><input type="date" id="st" class="fi" onchange="renderSummary()"></div>
+        <div><label class="fl">Vendor</label><select id="sv" class="fi" onchange="renderSummary()"><option value="">All vendors</option></select></div>
+        <div><label class="fl">Item</label><select id="si" class="fi" onchange="renderSummary()"><option value="">All items</option></select></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn btn-g" onclick="clrSum()" style="width:100%"><i class="ti ti-refresh" aria-hidden="true"></i>Reset</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="sum-container"></div>
+</div>
+
+<!-- ITEMS PAGE -->
+<div class="pg" id="page-items">
+  <div class="pt"><i class="ti ti-meat" aria-hidden="true"></i>Manage items</div>
+  <div class="card">
+    <div class="ch"><div class="ch-t"><i class="ti ti-plus-circle" aria-hidden="true"></i>Create new item</div></div>
+    <div class="cb">
+      <div class="fg" style="grid-template-columns:1fr 1fr 1fr auto;align-items:end">
+        <div><label class="fl">Item name</label><input type="text" id="iname" class="fi" placeholder="e.g. Chicken, Mutton"></div>
+        <div><label class="fl">Category</label><input type="text" id="icat" class="fi" placeholder="e.g. Meat, Vegetable"></div>
+        <div><label class="fl">Unit (optional)</label><input type="text" id="iunit" class="fi" placeholder="e.g. kg, piece, litre"></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn btn-p" onclick="addItem()"><i class="ti ti-plus" aria-hidden="true"></i>Create item</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ch-t"><i class="ti ti-list" aria-hidden="true"></i>Item directory</div></div>
+    <div class="cb">
+      <div id="cat-filter" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px"></div>
+      <div class="igrid" id="igrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- VENDORS PAGE -->
+<div class="pg" id="page-vendors">
+  <div class="pt"><i class="ti ti-users" aria-hidden="true"></i>Manage vendors</div>
+  <div class="card">
+    <div class="ch"><div class="ch-t"><i class="ti ti-user-plus" aria-hidden="true"></i>Add new vendor</div></div>
+    <div class="cb">
+      <div class="fg" style="grid-template-columns:1fr 1fr auto;align-items:end">
+        <div><label class="fl">Vendor name</label><input type="text" id="vname" class="fi" placeholder="e.g. Sharma Traders"></div>
+        <div><label class="fl">Contact (optional)</label><input type="text" id="vcont" class="fi" placeholder="Phone or email"></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn btn-p" onclick="addVendor()"><i class="ti ti-plus" aria-hidden="true"></i>Create vendor</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ch-t"><i class="ti ti-list" aria-hidden="true"></i>Vendor directory</div></div>
+    <div class="cb"><div class="vgrid" id="vgrid"></div></div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<script>
+let entries=[],vendors=[],items=[],eFilter='all',editId=null,catFilter='all';
+try{entries=JSON.parse(localStorage.getItem('vb3_e')||'[]')}catch(e){}
+try{vendors=JSON.parse(localStorage.getItem('vb3_v')||'[]')}catch(e){}
+try{items=JSON.parse(localStorage.getItem('vb3_i')||'[]')}catch(e){}
+
+if(!vendors.length){vendors=[{id:1,name:'General Vendor',contact:''}]}
+if(!items.length){
+  items=[
+    {id:101,name:'Chicken',category:'Meat',unit:'kg'},
+    {id:102,name:'Mutton',category:'Meat',unit:'kg'},
+    {id:103,name:'Fish',category:'Seafood',unit:'kg'},
+    {id:104,name:'Rice',category:'Grains',unit:'kg'},
+    {id:105,name:'Onion',category:'Vegetable',unit:'kg'},
+    {id:106,name:'Tomato',category:'Vegetable',unit:'kg'},
+  ]
+}
+save();
+
+function save(){
+  try{localStorage.setItem('vb3_e',JSON.stringify(entries))}catch(e){}
+  try{localStorage.setItem('vb3_v',JSON.stringify(vendors))}catch(e){}
+  try{localStorage.setItem('vb3_i',JSON.stringify(items))}catch(e){}
+}
+
+function fmt(n){return '₹'+(+n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtD(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})}catch(e){return d}}
+function init(n){return n.trim().split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2)||'?'}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+
+function itemIcon(cat){
+  const c=(cat||'').toLowerCase();
+  if(c.includes('meat'))return'ti-meat';
+  if(c.includes('seafood')||c.includes('fish'))return'ti-fish';
+  if(c.includes('grain')||c.includes('rice'))return'ti-grain';
+  if(c.includes('veg'))return'ti-plant';
+  if(c.includes('fruit'))return'ti-apple';
+  if(c.includes('dairy')||c.includes('milk'))return'ti-milk';
+  if(c.includes('spice'))return'ti-sparkles';
+  if(c.includes('oil'))return'ti-droplet';
+  if(c.includes('beverage')||c.includes('drink'))return'ti-bottle';
+  return'ti-package';
+}
+
+function populateDDs(){
+  const vSels=['inp-vendor','fv','sv'];
+  vSels.forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const val=el.value;
+    el.innerHTML=id==='inp-vendor'?'<option value="">-- Select vendor --</option>':'<option value="">All vendors</option>';
+    vendors.forEach(v=>{const o=document.createElement('option');o.value=v.id;o.textContent=v.name;el.appendChild(o)});
+    if(val)el.value=val;
+  });
+  const iSels=['inp-item','fi2','si'];
+  iSels.forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const val=el.value;
+    el.innerHTML=id==='inp-item'?'<option value="">-- Select item --</option>':'<option value="">All items</option>';
+    const cats=[...new Set(items.map(i=>i.category))].sort();
+    cats.forEach(cat=>{
+      const grp=document.createElement('optgroup');grp.label=cat||'General';
+      items.filter(i=>i.category===cat).sort((a,b)=>a.name.localeCompare(b.name)).forEach(i=>{
+        const o=document.createElement('option');o.value=i.id;o.textContent=i.name+(i.unit?' ('+i.unit+')':'');grp.appendChild(o);
+      });
+      el.appendChild(grp);
+    });
+    if(val)el.value=val;
+  });
+}
+
+function addItem(){
+  const name=document.getElementById('iname').value.trim();
+  const category=document.getElementById('icat').value.trim()||'General';
+  const unit=document.getElementById('iunit').value.trim();
+  if(!name){toast('Enter item name');return}
+  if(items.find(i=>i.name.toLowerCase()===name.toLowerCase())){toast('Item already exists');return}
+  items.push({id:Date.now(),name,category,unit});save();
+  document.getElementById('iname').value='';
+  document.getElementById('icat').value='';
+  document.getElementById('iunit').value='';
+  renderItems();populateDDs();toast('Item created: '+name);
+}
+
+function delItem(id){
+  if(!confirm('Delete this item?'))return;
+  items=items.filter(i=>i.id!==id);save();renderItems();populateDDs();
+}
+
+function renderItems(){
+  const cats=['all',...new Set(items.map(i=>i.category||'General'))].sort((a,b)=>a==='all'?-1:a.localeCompare(b));
+  document.getElementById('cat-filter').innerHTML=cats.map(c=>`<span class="cat-badge${c===catFilter?' active':''}" onclick="setCatFilter('${c}')">${c==='all'?'All categories':c}</span>`).join('');
+  const filtered=catFilter==='all'?items:items.filter(i=>(i.category||'General')===catFilter);
+  const g=document.getElementById('igrid');
+  if(!filtered.length){g.innerHTML='<div class="no-data" style="grid-column:1/-1"><i class="ti ti-package" aria-hidden="true"></i>No items yet. Create one above.</div>';return}
+  g.innerHTML=filtered.sort((a,b)=>a.name.localeCompare(b.name)).map(i=>{
+    const usedCount=entries.filter(e=>e.itemId==i.id).length;
+    return`<div class="ic">
+      <div class="ic-icon"><i class="ti ${itemIcon(i.category)}" aria-hidden="true"></i></div>
+      <div class="ic-info">
+        <div class="ic-name">${i.name}</div>
+        ${i.unit?`<div class="ic-sub">Unit: ${i.unit}</div>`:''}
+        <div class="ic-sub">${usedCount} entr${usedCount===1?'y':'ies'}</div>
+        <span class="ic-cat">${i.category||'General'}</span>
+      </div>
+      <button class="vd-btn" onclick="delItem(${i.id})" title="Delete item"><i class="ti ti-trash" aria-hidden="true"></i></button>
+    </div>`;
+  }).join('');
+}
+
+function setCatFilter(cat){catFilter=cat;renderItems()}
+
+function addVendor(){
+  const name=document.getElementById('vname').value.trim();
+  const contact=document.getElementById('vcont').value.trim();
+  if(!name){toast('Enter vendor name');return}
+  if(vendors.find(v=>v.name.toLowerCase()===name.toLowerCase())){toast('Vendor already exists');return}
+  vendors.push({id:Date.now(),name,contact});save();
+  document.getElementById('vname').value='';document.getElementById('vcont').value='';
+  renderVendors();populateDDs();renderLedger();toast('Vendor created');
+}
+function delVendor(id){
+  if(!confirm('Delete vendor? Their entries will stay.'))return;
+  vendors=vendors.filter(v=>v.id!==id);save();
+  if(selVendor===id){selVendor=null;document.getElementById('ledger-detail').innerHTML='<div class="ledger-empty"><i class="ti ti-book-2" aria-hidden="true"></i><div style="font-size:12px;color:var(--g6)">Select a vendor</div></div>';}
+  renderVendors();populateDDs();renderLedger();toast('Vendor deleted');
+}
+function saveVendor(id){
+  const name=(document.getElementById('vn-'+id)||{}).value||'';
+  const contact=(document.getElementById('vc-'+id)||{}).value||'';
+  if(!name.trim()){toast('Vendor name required');return}
+  const idx=vendors.findIndex(v=>v.id===id);
+  if(idx<0)return;
+  vendors[idx]={...vendors[idx],name:name.trim(),contact:contact.trim()};
+  entries.forEach(e=>{if(e.vendorId===id)e.vendorName=name.trim();});
+  save();vendors.sort((a,b)=>a.name.localeCompare(b.name));
+  populateDDs();renderVendors();renderLedger();
+  if(selVendor===id)renderLedgerDetail(id);
+  toast('Vendor updated');
+}
+function toggleVendorEdit(id,prefix){
+  const f=document.getElementById((prefix||'ve')+'-'+id);
+  if(f)f.classList.toggle('show');
+}
+function renderVendors(){
+  const g=document.getElementById('vgrid');
+  if(!vendors.length){g.innerHTML='<div class="no-data">No vendors yet.</div>';return}
+  g.innerHTML=vendors.map(v=>{
+    const ve=entries.filter(e=>e.vendorId==v.id);
+    const tot=ve.reduce((s,e)=>s+e.amount,0);
+    const unpaid=ve.filter(e=>e.status==='unpaid').reduce((s,e)=>s+e.amount,0);
+    return`<div class="vc" style="flex-direction:column;align-items:stretch;gap:8px">
+      <div style="display:flex;align-items:center;gap:9px">
+        <div class="va">${init(v.name)}</div>
+        <div class="vi">
+          <div class="vn">${v.name}</div>
+          <div class="vs">${ve.length} entries · ${fmt(tot)}</div>
+          ${v.contact?`<div class="vs" style="color:var(--bm)">${v.contact}</div>`:''}
+          ${unpaid>0?`<div class="vs" style="color:var(--rm);font-weight:500">Due: ${fmt(unpaid)}</div>`:''}
+        </div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="btn btn-o btn-sm" onclick="toggleVendorEdit(${v.id},'ve')"><i class="ti ti-edit" aria-hidden="true"></i>Edit</button>
+        <button class="btn btn-d btn-sm" onclick="delVendor(${v.id})"><i class="ti ti-trash" aria-hidden="true"></i>Delete</button>
+        <button class="btn btn-g btn-sm" onclick="goPage('ledger',document.querySelectorAll('.nt')[1]);setTimeout(()=>selectVendor(${v.id}),80)"><i class="ti ti-book" aria-hidden="true"></i>Ledger</button>
+      </div>
+      <div class="vedit" id="ve-${v.id}">
+        <div class="vedit-grid">
+          <div><label class="fl" style="font-size:9px">Name</label><input class="fi" id="vn-${v.id}" value="${v.name.replace(/"/g,'&quot;')}" style="height:30px;font-size:11px"></div>
+          <div><label class="fl" style="font-size:9px">Contact</label><input class="fi" id="vc-${v.id}" value="${(v.contact||'').replace(/"/g,'&quot;')}" placeholder="Phone/email" style="height:30px;font-size:11px"></div>
+        </div>
+        <div style="display:flex;gap:5px">
+          <button class="btn btn-p btn-sm" onclick="saveVendor(${v.id})"><i class="ti ti-check" aria-hidden="true"></i>Save</button>
+          <button class="btn btn-g btn-sm" onclick="toggleVendorEdit(${v.id},'ve')"><i class="ti ti-x" aria-hidden="true"></i>Cancel</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── LEDGER ── */
+let selVendor=null,lFilter='all',lBillFilter='all';
+
+function setLF(f){
+  lFilter=f;
+  document.getElementById('lf-all').classList.toggle('active',f==='all');
+  document.getElementById('lf-due').classList.toggle('active',f==='due');
+  renderLedgerList();
+}
+
+function renderLedger(){
+  const tp=entries.filter(e=>e.status==='paid').reduce((s,e)=>s+e.amount,0);
+  const tu=entries.filter(e=>e.status==='unpaid').reduce((s,e)=>s+e.amount,0);
+  if(document.getElementById('lmetrics'))
+    document.getElementById('lmetrics').innerHTML=`
+      <div class="mc tot"><div class="ml">Total purchases</div><div class="mv tot">${fmt(tp+tu)}</div><div class="ms">${vendors.length} vendors · ${entries.length} entries</div></div>
+      <div class="mc pd"><div class="ml">Total paid</div><div class="mv pd">${fmt(tp)}</div><div class="ms">${entries.filter(e=>e.status==='paid').length} bills</div></div>
+      <div class="mc up"><div class="ml">Total unpaid / due</div><div class="mv up">${fmt(tu)}</div><div class="ms">${entries.filter(e=>e.status==='unpaid').length} pending bills</div></div>`;
+  renderLedgerList();
+}
+
+function renderLedgerList(){
+  const search=(document.getElementById('lsearch')||{}).value||'';
+  const c=document.getElementById('ledger-list');if(!c)return;
+  let list=vendors.filter(v=>v.name.toLowerCase().includes(search.toLowerCase()));
+  if(lFilter==='due') list=list.filter(v=>entries.some(e=>e.vendorId==v.id&&e.status==='unpaid'));
+  if(!list.length){c.innerHTML='<div class="no-data"><i class="ti ti-users" aria-hidden="true"></i>No vendors found.</div>';return;}
+  c.innerHTML=list.map(v=>{
+    const ve=entries.filter(e=>e.vendorId==v.id);
+    const paid=ve.filter(e=>e.status==='paid').reduce((s,e)=>s+e.amount,0);
+    const unpaid=ve.filter(e=>e.status==='unpaid').reduce((s,e)=>s+e.amount,0);
+    const total=paid+unpaid;
+    const pct=total>0?Math.round(paid/total*100):0;
+    const hasDue=unpaid>0;
+    const isSel=selVendor===v.id;
+    return`<div class="lvc${hasDue?' due':''}${isSel?' sel':''}" onclick="selectVendor(${v.id})">
+      <div class="lvc-top">
+        <div class="lvc-av${hasDue?' due':''}">${init(v.name)}</div>
+        <div style="flex:1;min-width:0">
+          <div class="lvc-name">${v.name}</div>
+          <div class="lvc-contact">${v.contact||'No contact'}</div>
+        </div>
+        <button class="btn btn-o btn-sm" style="height:24px;font-size:10px;padding:0 7px;flex-shrink:0" onclick="event.stopPropagation();toggleVendorEdit(${v.id},'lve')"><i class="ti ti-edit" aria-hidden="true"></i>Edit</button>
+      </div>
+      <div class="vedit" id="lve-${v.id}" onclick="event.stopPropagation()">
+        <div class="vedit-grid">
+          <div><label class="fl" style="font-size:9px">Name</label><input class="fi" id="lvn-${v.id}" value="${v.name.replace(/"/g,'&quot;')}" style="height:28px;font-size:11px"></div>
+          <div><label class="fl" style="font-size:9px">Contact</label><input class="fi" id="lvc2-${v.id}" value="${(v.contact||'').replace(/"/g,'&quot;')}" placeholder="Phone/email" style="height:28px;font-size:11px"></div>
+        </div>
+        <div style="display:flex;gap:5px">
+          <button class="btn btn-p btn-sm" onclick="saveLedgerVendor(${v.id})"><i class="ti ti-check" aria-hidden="true"></i>Save</button>
+          <button class="btn btn-g btn-sm" onclick="toggleVendorEdit(${v.id},'lve')"><i class="ti ti-x" aria-hidden="true"></i>Cancel</button>
+          <button class="btn btn-d btn-sm" onclick="delVendor(${v.id})"><i class="ti ti-trash" aria-hidden="true"></i>Delete</button>
+        </div>
+      </div>
+      <div class="lvc-nums">
+        <div class="lvc-num p"><div class="lvc-num-val">${fmt(paid)}</div><div class="lvc-num-lbl">Paid</div></div>
+        <div class="lvc-num u"><div class="lvc-num-val">${fmt(unpaid)}</div><div class="lvc-num-lbl">Due</div></div>
+      </div>
+      ${total>0?`<div class="lvc-prog"><div class="lvc-prog-fill" style="width:${pct}%"></div></div><div style="font-size:9px;color:var(--g4);text-align:right;margin-top:2px">${pct}% paid</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function saveLedgerVendor(id){
+  const name=(document.getElementById('lvn-'+id)||{}).value||'';
+  const contact=(document.getElementById('lvc2-'+id)||{}).value||'';
+  if(!name.trim()){toast('Vendor name required');return}
+  const idx=vendors.findIndex(v=>v.id===id);if(idx<0)return;
+  vendors[idx]={...vendors[idx],name:name.trim(),contact:contact.trim()};
+  entries.forEach(e=>{if(e.vendorId===id)e.vendorName=name.trim();});
+  save();vendors.sort((a,b)=>a.name.localeCompare(b.name));
+  populateDDs();renderVendors();renderLedgerList();
+  if(selVendor===id)renderLedgerDetail(id);
+  toast('Vendor updated');
+}
+
+function selectVendor(id){
+  selVendor=id;
+  renderLedgerList();
+  renderLedgerDetail(id);
+}
+
+function setLBF(f){
+  lBillFilter=f;
+  renderLedgerDetail(selVendor);
+}
+
+function renderLedgerDetail(id){
+  const wrap=document.getElementById('ledger-detail');if(!wrap)return;
+  if(!id){wrap.innerHTML='<div class="ledger-empty"><i class="ti ti-book-2" aria-hidden="true"></i><div style="font-size:12px;color:var(--g6)">Select a vendor</div></div>';return;}
+  const vendor=vendors.find(v=>v.id===id);
+  if(!vendor){return;}
+  const allE=entries.filter(e=>e.vendorId==id).sort((a,b)=>b.date.localeCompare(a.date));
+  const totalPaid=allE.filter(e=>e.status==='paid').reduce((s,e)=>s+e.amount,0);
+  const totalUnpaid=allE.filter(e=>e.status==='unpaid').reduce((s,e)=>s+e.amount,0);
+  let visible=allE;
+  if(lBillFilter==='paid') visible=allE.filter(e=>e.status==='paid');
+  if(lBillFilter==='unpaid') visible=allE.filter(e=>e.status==='unpaid');
+
+  const billsHtml=visible.length?visible.map(e=>{
+    const item=items.find(i=>i.id===e.itemId);
+    return`<div class="bill-row ${e.status==='paid'?'pr':'ur'}">
+      <div class="bill-date">${fmtDS(e.date)}</div>
+      <div class="bill-item">
+        <div class="bill-iname"><i class="ti ${itemIcon((item||{}).category||'')} " aria-hidden="true" style="font-size:11px;color:var(--bm);margin-right:2px"></i>${e.itemName||''}</div>
+        <div class="bill-imeta">${e.qty?e.qty+(e.itemUnit||''):'-'}${e.rate?' · ₹'+e.rate:''}</div>
+      </div>
+      <div class="bill-amt">${fmt(e.amount)}</div>
+      <div class="bill-st">
+        <span class="sp sp-${e.status}" onclick="toggleStatusLedger(${e.id})" title="Click to toggle" style="cursor:pointer">
+          ${e.status==='paid'?'<i class="ti ti-check" aria-hidden="true" style="font-size:9px"></i> Paid':'<i class="ti ti-clock" aria-hidden="true" style="font-size:9px"></i> Unpaid'}
+          <i class="ti ti-arrows-exchange" aria-hidden="true" style="font-size:9px"></i>
+        </span>
+      </div>
+      <div class="bill-acts">
+        <button class="btn btn-g btn-sm" onclick="startEditLedger(${e.id})" title="Edit"><i class="ti ti-edit" aria-hidden="true"></i></button>
+        <button class="btn btn-d btn-sm" onclick="delEntryLedger(${e.id})" title="Delete"><i class="ti ti-trash" aria-hidden="true"></i></button>
+      </div>
+    </div>`;
+  }).join('')
+  :`<div class="no-data"><i class="ti ti-inbox" aria-hidden="true"></i>No ${lBillFilter==='all'?'':lBillFilter+' '}bills found.</div>`;
+
+  wrap.innerHTML=`<div class="card" style="margin:0">
+    <div class="ldh">
+      <div class="ldh-l">
+        <div class="ldh-av">${init(vendor.name)}</div>
+        <div>
+          <div class="ldh-name">${vendor.name}</div>
+          <div class="ldh-sub">${vendor.contact||'No contact'} · ${allE.length} total bill${allE.length!==1?'s':''}</div>
+        </div>
+      </div>
+      <div class="ldh-stats">
+        <div class="ldh-s"><div class="ldh-sv">${fmt(totalPaid+totalUnpaid)}</div><div class="ldh-sl">Total</div></div>
+        <div class="ldh-s"><div class="ldh-sv">${fmt(totalPaid)}</div><div class="ldh-sl">Paid</div></div>
+        <div class="ldh-s"><div class="ldh-sv due">${fmt(totalUnpaid)}</div><div class="ldh-sl">Due</div></div>
+      </div>
+    </div>
+    <div class="l-fbar">
+      <span style="font-size:11px;font-weight:500;color:var(--g6)">Show:</span>
+      <button class="tp${lBillFilter==='all'?' active':''}" onclick="setLBF('all')">All bills</button>
+      <button class="tp${lBillFilter==='paid'?' active':''}" onclick="setLBF('paid')">Paid</button>
+      <button class="tp${lBillFilter==='unpaid'?' active':''}" onclick="setLBF('unpaid')">Unpaid / Due</button>
+      <div style="margin-left:auto;display:flex;gap:5px">
+        <button class="btn btn-xl btn-sm" onclick="exportLedgerExcel(${id})"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>Excel</button>
+        <button class="btn btn-pdf btn-sm" onclick="exportLedgerPDF(${id})"><i class="ti ti-file-type-pdf" aria-hidden="true"></i>PDF</button>
+      </div>
+    </div>
+    <div>${billsHtml}</div>
+    ${totalPaid+totalUnpaid>0?`<div class="ledger-foot">
+      <span style="font-size:11px;font-weight:600;color:var(--bd)">SUMMARY</span>
+      <div style="display:flex;gap:14px">
+        <span style="font-size:11px;color:#185FA5;font-weight:500">${fmt(totalPaid)} paid</span>
+        <span style="font-size:11px;color:var(--rm);font-weight:500">${fmt(totalUnpaid)} due</span>
+        <span style="font-size:12px;color:var(--bd);font-weight:600">${fmt(totalPaid+totalUnpaid)} total</span>
+      </div>
+    </div>`:''}
+  </div>`;
+}
+
+function fmtDS(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return d}}
+
+function toggleStatusLedger(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  e.status=e.status==='paid'?'unpaid':'paid';
+  save();renderEntries();renderLedger();renderLedgerDetail(selVendor);toast('Status → '+e.status);
+}
+
+function delEntryLedger(id){
+  if(!confirm('Delete this bill?'))return;
+  entries=entries.filter(e=>e.id!==id);save();
+  renderEntries();renderLedger();renderLedgerDetail(selVendor);toast('Bill deleted');
+}
+
+function startEditLedger(id){
+  editId=id;
+  goPage('entries',document.querySelectorAll('.nt')[0]);
+  setTimeout(()=>{renderEntries();setTimeout(()=>{const el=document.getElementById('ei-item-'+id);if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'});}},100);},80);
+}
+
+function exportLedgerExcel(vendorId){
+  const vendor=vendors.find(v=>v.id===vendorId);if(!vendor)return;
+  const ve=entries.filter(e=>e.vendorId==vendorId).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!ve.length){toast('No data to export');return}
+  const wb=XLSX.utils.book_new();
+  const paid=ve.filter(e=>e.status==='paid').reduce((s,e)=>s+e.amount,0);
+  const unpaid=ve.filter(e=>e.status==='unpaid').reduce((s,e)=>s+e.amount,0);
+  const rows=ve.map(e=>({'Date':fmtDS(e.date),'Item':e.itemName,'Unit':e.itemUnit||'-','Qty':e.qty,'Rate (₹)':e.rate,'Amount (₹)':+e.amount.toFixed(2),'Status':e.status==='paid'?'Paid':'Unpaid'}));
+  rows.push({},'','','','','');
+  rows.push({'Date':'TOTAL','Item':'','Unit':'','Qty':'','Rate (₹)':'','Amount (₹)':+(paid+unpaid).toFixed(2),'Status':''});
+  rows.push({'Date':'Paid','Amount (₹)':+paid.toFixed(2)});
+  rows.push({'Date':'Due / Unpaid','Amount (₹)':+unpaid.toFixed(2)});
+  const ws=XLSX.utils.json_to_sheet(rows);
+  ws['!cols']=[{wch:16},{wch:16},{wch:8},{wch:8},{wch:12},{wch:14},{wch:10}];
+  XLSX.utils.book_append_sheet(wb,ws,vendor.name.slice(0,31));
+  XLSX.writeFile(wb,'Ledger_'+vendor.name+'_'+new Date().toISOString().slice(0,10)+'.xlsx');
+  toast('Ledger Excel exported');
+}
+
+function exportLedgerPDF(vendorId){
+  if(typeof window.jspdf==='undefined'){toast('PDF loading, try again');return}
+  const vendor=vendors.find(v=>v.id===vendorId);if(!vendor)return;
+  const ve=entries.filter(e=>e.vendorId==vendorId).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!ve.length){toast('No data to export');return}
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const paid=ve.filter(e=>e.status==='paid').reduce((s,e)=>s+e.amount,0);
+  const unpaid=ve.filter(e=>e.status==='unpaid').reduce((s,e)=>s+e.amount,0);
+  doc.setFontSize(18);doc.setTextColor(10,61,107);doc.text('Vendor Ledger',14,18);
+  doc.setFontSize(13);doc.setTextColor(24,95,165);doc.text(vendor.name,14,26);
+  doc.setFontSize(8);doc.setTextColor(100,100,100);
+  if(vendor.contact)doc.text('Contact: '+vendor.contact,14,32);
+  const sy=vendor.contact?37:32;
+  doc.text('Date: '+new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),14,sy);
+  doc.setFontSize(9);
+  doc.setTextColor(24,95,165);doc.text('Paid: ₹'+paid.toFixed(2),14,sy+8);
+  doc.setTextColor(163,45,45);doc.text('Due: ₹'+unpaid.toFixed(2),75,sy+8);
+  doc.setTextColor(10,61,107);doc.text('Total: ₹'+(paid+unpaid).toFixed(2),136,sy+8);
+  const rows=ve.map(e=>[fmtDS(e.date),e.itemName||'',e.itemUnit||'-',e.qty||'-',e.rate?'₹'+e.rate.toFixed(2):'-','₹'+e.amount.toFixed(2),e.status==='paid'?'PAID':'UNPAID']);
+  doc.autoTable({
+    startY:sy+14,
+    head:[['Date','Item','Unit','Qty','Rate','Amount','Status']],
+    body:rows,
+    foot:[['','','','','Grand Total','₹'+(paid+unpaid).toFixed(2),'']],
+    styles:{fontSize:8,cellPadding:3},
+    headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},
+    footStyles:{fillColor:[230,241,251],textColor:[10,61,107],fontStyle:'bold'},
+    alternateRowStyles:{fillColor:[248,250,252]},
+    columnStyles:{5:{halign:'right'},3:{halign:'right'},4:{halign:'right'}}
+  });
+  doc.save('Ledger_'+vendor.name+'_'+new Date().toISOString().slice(0,10)+'.pdf');
+  toast('Ledger PDF exported');
+}
+
+document.addEventListener('input',e=>{
+  if(e.target.id==='inp-qty'||e.target.id==='inp-rate'){
+    const q=parseFloat(document.getElementById('inp-qty').value)||0;
+    const r=parseFloat(document.getElementById('inp-rate').value)||0;
+    if(q>0&&r>0)document.getElementById('inp-amount').value=(q*r).toFixed(2);
+  }
+});
+
+function addEntry(){
+  const d=document.getElementById('inp-date').value;
+  const vendorId=parseInt(document.getElementById('inp-vendor').value);
+  const itemId=parseInt(document.getElementById('inp-item').value);
+  const qty=parseFloat(document.getElementById('inp-qty').value)||0;
+  const rate=parseFloat(document.getElementById('inp-rate').value)||0;
+  const amtF=parseFloat(document.getElementById('inp-amount').value);
+  const amount=amtF>0?amtF:(qty*rate);
+  const status=document.getElementById('inp-status').value;
+  if(!d||!vendorId){toast('Select date and vendor');return}
+  if(!itemId){toast('Select an item');return}
+  if(amount<=0){toast('Enter qty & rate or amount');return}
+  const vendor=vendors.find(v=>v.id===vendorId);
+  const item=items.find(i=>i.id===itemId);
+  entries.push({id:Date.now(),date:d,vendorId,vendorName:vendor?vendor.name:'Unknown',itemId,itemName:item?item.name:'Unknown',itemUnit:item?item.unit:'',qty,rate,amount,status});
+  save();
+  ['inp-qty','inp-rate','inp-amount'].forEach(id=>document.getElementById(id).value='');
+  renderAll();toast('Entry added');
+}
+
+function delEntry(id){entries=entries.filter(e=>e.id!==id);save();renderAll();toast('Entry deleted')}
+
+function startEdit(id){editId=id;renderEntries();setTimeout(()=>{const el=document.getElementById('ei-item-'+id);if(el)el.focus()},50)}
+function cancelEdit(){editId=null;renderEntries()}
+function saveEdit(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  const vendorId=parseInt(document.getElementById('ei-vendor-'+id).value)||e.vendorId;
+  const itemId=parseInt(document.getElementById('ei-item-'+id).value)||e.itemId;
+  const qty=parseFloat(document.getElementById('ei-qty-'+id).value)||0;
+  const rate=parseFloat(document.getElementById('ei-rate-'+id).value)||0;
+  const amount=parseFloat(document.getElementById('ei-amt-'+id).value)||(qty*rate)||e.amount;
+  const status=document.getElementById('ei-status-'+id).value;
+  const vendor=vendors.find(v=>v.id===vendorId);
+  const item=items.find(i=>i.id===itemId);
+  Object.assign(e,{vendorId,vendorName:vendor?vendor.name:e.vendorName,itemId,itemName:item?item.name:e.itemName,itemUnit:item?item.unit:e.itemUnit,qty,rate,amount,status});
+  editId=null;save();renderAll();toast('Entry updated');
+}
+function toggleStatus(id){
+  const e=entries.find(x=>x.id===id);if(!e)return;
+  e.status=e.status==='paid'?'unpaid':'paid';
+  save();renderEntries();renderLedger();if(selVendor)renderLedgerDetail(selVendor);toast('Status → '+e.status);
+}
+
+function setF(f,btn){eFilter=f;document.querySelectorAll('#page-entries .tp').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderEntries()}
+function clrF(){eFilter='all';document.querySelectorAll('.tp').forEach((t,i)=>t.classList.toggle('active',i===0));['fv','fi2','fd'].forEach(id=>document.getElementById(id).value='');renderEntries()}
+function clrSum(){['sf','st','sv','si'].forEach(id=>document.getElementById(id).value='');renderSummary()}
+
+function renderMetrics(cid,data){
+  const tp=data.filter(e=>e.status==='paid').reduce((s,e)=>s+e.amount,0);
+  const tu=data.filter(e=>e.status==='unpaid').reduce((s,e)=>s+e.amount,0);
+  document.getElementById(cid).innerHTML=`
+    <div class="mc tot"><div class="ml">Total purchases</div><div class="mv tot">${fmt(tp+tu)}</div><div class="ms">${data.length} entries</div></div>
+    <div class="mc pd"><div class="ml">Total paid</div><div class="mv pd">${fmt(tp)}</div><div class="ms">${data.filter(e=>e.status==='paid').length} transactions</div></div>
+    <div class="mc up"><div class="ml">Total unpaid</div><div class="mv up">${fmt(tu)}</div><div class="ms">${data.filter(e=>e.status==='unpaid').length} pending</div></div>`;
+}
+
+function renderEntries(){
+  renderMetrics('gmetrics',entries);
+  const fv=document.getElementById('fv').value;
+  const fi=document.getElementById('fi2').value;
+  const fd=document.getElementById('fd').value;
+  let filtered=entries.filter(e=>{
+    if(eFilter!=='all'&&e.status!==eFilter)return false;
+    if(fv&&e.vendorId!=fv)return false;
+    if(fi&&e.itemId!=fi)return false;
+    if(fd&&e.date!==fd)return false;
+    return true;
+  });
+  const byDate={};
+  filtered.forEach(e=>{if(!byDate[e.date])byDate[e.date]=[];byDate[e.date].push(e)});
+  const dates=Object.keys(byDate).sort((a,b)=>b.localeCompare(a));
+  const c=document.getElementById('records');
+  if(!dates.length){c.innerHTML='<div class="no-data"><i class="ti ti-inbox" aria-hidden="true"></i>No entries found.</div>';return}
+
+  const vendorOpts=vendors.map(v=>`<option value="${v.id}">${v.name}</option>`).join('');
+  const itemOpts=items.map(i=>`<option value="${i.id}">${i.name}${i.unit?' ('+i.unit+')':''}</option>`).join('');
+
+  c.innerHTML=dates.map(date=>{
+    const rows=byDate[date];
+    const dpaid=rows.filter(r=>r.status==='paid').reduce((s,r)=>s+r.amount,0);
+    const dunpaid=rows.filter(r=>r.status==='unpaid').reduce((s,r)=>s+r.amount,0);
+    const id='d'+date.replace(/-/g,'');
+    const tbody=rows.map(r=>{
+      if(editId===r.id){
+        return`<tr class="edit-row">
+          <td><select class="ei" id="ei-vendor-${r.id}" style="width:100px">${vendors.map(v=>`<option value="${v.id}"${v.id===r.vendorId?' selected':''}>${v.name}</option>`).join('')}</select></td>
+          <td><select class="ei" id="ei-item-${r.id}" style="width:100px">${items.map(i=>`<option value="${i.id}"${i.id===r.itemId?' selected':''}>${i.name}</option>`).join('')}</select></td>
+          <td class="r"><input class="ei" id="ei-qty-${r.id}" type="number" value="${r.qty}" style="width:55px"></td>
+          <td class="r"><input class="ei" id="ei-rate-${r.id}" type="number" value="${r.rate}" style="width:65px"></td>
+          <td class="r"><input class="ei" id="ei-amt-${r.id}" type="number" value="${r.amount.toFixed(2)}" style="width:75px"></td>
+          <td><select class="ei" id="ei-status-${r.id}" style="width:75px"><option value="paid"${r.status==='paid'?' selected':''}>Paid</option><option value="unpaid"${r.status==='unpaid'?' selected':''}>Unpaid</option></select></td>
+          <td class="r" style="white-space:nowrap">
+            <button class="btn btn-p btn-sm" onclick="saveEdit(${r.id})" style="margin-right:3px"><i class="ti ti-check" aria-hidden="true"></i>Save</button>
+            <button class="btn btn-g btn-sm" onclick="cancelEdit()"><i class="ti ti-x" aria-hidden="true"></i></button>
+          </td>
+        </tr>`;
+      }
+      return`<tr class="${r.status==='paid'?'pr':'ur'}">
+        <td style="font-weight:500;color:var(--bd)">${r.vendorName}</td>
+        <td>
+          <span style="display:inline-flex;align-items:center;gap:4px">
+            <i class="ti ${itemIcon((items.find(i=>i.id===r.itemId)||{}).category||'')}" aria-hidden="true" style="font-size:13px;color:var(--bm)"></i>
+            ${r.itemName}${r.itemUnit?`<span style="color:var(--g4);font-size:10px">${r.itemUnit}</span>`:''}
+          </span>
+        </td>
+        <td class="r">${r.qty||'-'}</td>
+        <td class="r">${r.rate?fmt(r.rate):'-'}</td>
+        <td class="r" style="font-weight:500">${fmt(r.amount)}</td>
+        <td><span class="sp sp-${r.status}" style="cursor:pointer" onclick="toggleStatus(${r.id})" title="Click to toggle">${r.status==='paid'?'Paid':'Unpaid'} <i class="ti ti-arrows-exchange" aria-hidden="true" style="font-size:9px"></i></span></td>
+        <td class="r" style="white-space:nowrap">
+          <button class="btn btn-g btn-sm" onclick="startEdit(${r.id})" style="margin-right:3px"><i class="ti ti-edit" aria-hidden="true"></i></button>
+          <button class="btn btn-d btn-sm" onclick="delEntry(${r.id})"><i class="ti ti-trash" aria-hidden="true"></i></button>
+        </td>
+      </tr>`;
+    }).join('');
+    return`<div class="dblk">
+      <div class="dh" onclick="toggleD('${id}')">
+        <div class="dlw">
+          <i class="ti ti-calendar" aria-hidden="true" style="color:var(--bm);font-size:13px"></i>
+          <span class="dl">${fmtD(date)}</span>
+          <span class="dc">${rows.length} item${rows.length>1?'s':''}</span>
+        </div>
+        <div class="dbadges">
+          ${dpaid>0?`<span class="db db-p"><i class="ti ti-check" aria-hidden="true" style="font-size:9px"></i>${fmt(dpaid)}</span>`:''}
+          ${dunpaid>0?`<span class="db db-u"><i class="ti ti-clock" aria-hidden="true" style="font-size:9px"></i>${fmt(dunpaid)}</span>`:''}
+          <i class="ti ti-chevron-down chev open" id="ch-${id}" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div id="${id}">
+        <div class="tw"><table class="tbl">
+          <thead><tr><th>Vendor</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Status</th><th class="r">Actions</th></tr></thead>
+          <tbody>${tbody}</tbody>
+        </table></div>
+        <div class="df">
+          <div class="dfi dfi-p"><span class="dfl">Paid</span><span class="dfv">${fmt(dpaid)}</span></div>
+          <div class="dfi dfi-u"><span class="dfl">Unpaid</span><span class="dfv">${fmt(dunpaid)}</span></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderSummary(){
+  const from=document.getElementById('sf').value;
+  const to=document.getElementById('st').value;
+  const sv=document.getElementById('sv').value;
+  const si=document.getElementById('si').value;
+  let filtered=entries.filter(e=>{
+    if(from&&e.date<from)return false;
+    if(to&&e.date>to)return false;
+    if(si&&e.itemId!=si)return false;
+    return true;
+  });
+  renderMetrics('smetrics',filtered);
+  const byDate={};
+  filtered.forEach(e=>{if(!byDate[e.date])byDate[e.date]=[];byDate[e.date].push(e)});
+  const dates=Object.keys(byDate).sort((a,b)=>b.localeCompare(a));
+  const c=document.getElementById('sum-container');
+  if(!dates.length){c.innerHTML='<div class="no-data"><i class="ti ti-chart-bar" aria-hidden="true"></i>No data for selected range.</div>';return}
+  let gP=0,gU=0,gT=0;
+  c.innerHTML=dates.map(date=>{
+    const dayE=byDate[date];
+    const byVendor={};
+    dayE.forEach(e=>{
+      if(sv&&e.vendorId!=sv)return;
+      if(!byVendor[e.vendorId])byVendor[e.vendorId]={name:e.vendorName,paid:0,unpaid:0,items:[]};
+      byVendor[e.vendorId].items.push(e);
+      if(e.status==='paid')byVendor[e.vendorId].paid+=e.amount;
+      else byVendor[e.vendorId].unpaid+=e.amount;
+    });
+    const vids=Object.keys(byVendor);
+    if(!vids.length)return'';
+    const dayP=vids.reduce((s,vid)=>s+byVendor[vid].paid,0);
+    const dayU=vids.reduce((s,vid)=>s+byVendor[vid].unpaid,0);
+    gP+=dayP;gU+=dayU;gT+=dayP+dayU;
+    const vrows=vids.map(vid=>{
+      const v=byVendor[vid];
+      const tot=v.paid+v.unpaid;
+      const itemList=v.items.map(e=>`<span style="display:inline-flex;align-items:center;gap:3px;background:var(--bf);border:1px solid var(--g2);border-radius:6px;padding:1px 6px;font-size:10px;margin:1px"><i class="ti ${itemIcon((items.find(i=>i.id===e.itemId)||{}).category||'')}" aria-hidden="true" style="font-size:11px;color:var(--bm)"></i>${e.itemName} ${e.qty?e.qty+(e.itemUnit||''):''}</span>`).join('');
+      return`<tr>
+        <td style="padding-left:14px">
+          <span style="display:inline-flex;align-items:center;gap:5px">
+            <span style="width:22px;height:22px;border-radius:50%;background:var(--bd);color:#fff;font-size:9px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${init(v.name)}</span>
+            <span style="font-weight:500;color:var(--bd)">${v.name}</span>
+          </span>
+        </td>
+        <td style="max-width:200px">${itemList}</td>
+        <td class="r" style="color:#185FA5;font-weight:500">${fmt(v.paid)}</td>
+        <td class="r" style="color:var(--rm);font-weight:500">${fmt(v.unpaid)}</td>
+        <td class="r" style="font-weight:500">${fmt(tot)}</td>
+        <td class="r">
+          ${v.paid>0?`<span class="sp sp-p" style="margin-right:3px"><i class="ti ti-check" aria-hidden="true" style="font-size:9px"></i> Paid</span>`:''}
+          ${v.unpaid>0?`<span class="sp sp-u"><i class="ti ti-clock" aria-hidden="true" style="font-size:9px"></i> Due ${fmt(v.unpaid)}</span>`:''}
+        </td>
+      </tr>`;
+    }).join('');
+    return`<div class="sum-vcard">
+      <div class="sum-vhead">
+        <div class="sum-vname"><i class="ti ti-calendar" aria-hidden="true" style="font-size:13px;color:var(--bm)"></i>${fmtD(date)}</div>
+        <div class="sum-vbadges">
+          ${dayP>0?`<span class="db db-p">${fmt(dayP)} paid</span>`:''}
+          ${dayU>0?`<span class="db db-u">${fmt(dayU)} due</span>`:''}
+        </div>
+      </div>
+      <table class="vtbl">
+        <thead><tr><th>Vendor</th><th>Items purchased</th><th class="r">Paid</th><th class="r">Unpaid</th><th class="r">Total</th><th class="r">Status</th></tr></thead>
+        <tbody>${vrows}</tbody>
+      </table>
+    </div>`;
+  }).filter(Boolean).join('')+
+  (gT>0?`<div style="background:var(--bg);border:1px solid var(--bp);border-radius:10px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+    <span style="font-size:12px;font-weight:500;color:var(--bd)">Grand total</span>
+    <div style="display:flex;gap:14px">
+      <span style="font-size:12px;color:#185FA5;font-weight:500">${fmt(gP)} paid</span>
+      <span style="font-size:12px;color:var(--rm);font-weight:500">${fmt(gU)} unpaid</span>
+      <span style="font-size:13px;color:var(--bd);font-weight:500">${fmt(gT)} total</span>
+    </div>
+  </div>`:'');
+}
+
+function toggleD(id){
+  const el=document.getElementById(id);const ch=document.getElementById('ch-'+id);if(!el)return;
+  const open=el.style.display!=='none';el.style.display=open?'none':'block';ch.classList.toggle('open',!open);
+}
+
+function goPage(name,tab){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  tab.classList.add('active');
+  if(name==='summary')renderSummary();
+  if(name==='vendors')renderVendors();
+  if(name==='items')renderItems();
+  if(name==='ledger'){renderLedger();if(selVendor)renderLedgerDetail(selVendor);}
+}
+
+function getExportData(mode){
+  if(mode==='summary'){
+    const from=document.getElementById('sf').value;
+    const to=document.getElementById('st').value;
+    const sv=document.getElementById('sv').value;
+    const si=document.getElementById('si').value;
+    return entries.filter(e=>{
+      if(from&&e.date<from)return false;
+      if(to&&e.date>to)return false;
+      if(sv&&e.vendorId!=sv)return false;
+      if(si&&e.itemId!=si)return false;
+      return true;
+    });
+  }
+  const fv=document.getElementById('fv').value;
+  const fi=document.getElementById('fi2').value;
+  const fd=document.getElementById('fd').value;
+  return entries.filter(e=>{
+    if(eFilter!=='all'&&e.status!==eFilter)return false;
+    if(fv&&e.vendorId!=fv)return false;
+    if(fi&&e.itemId!=fi)return false;
+    if(fd&&e.date!==fd)return false;
+    return true;
+  });
+}
+
+function exportExcel(mode){
+  const data=getExportData(mode);
+  if(!data.length){toast('No data to export');return}
+  const wb=XLSX.utils.book_new();
+  const rows=data.sort((a,b)=>b.date.localeCompare(a.date)).map(e=>({'Date':fmtD(e.date),'Vendor':e.vendorName,'Item':e.itemName,'Unit':e.itemUnit||'-','Quantity':e.qty,'Rate (₹)':e.rate,'Amount (₹)':+e.amount.toFixed(2),'Status':e.status==='paid'?'Paid':'Unpaid'}));
+  const ws=XLSX.utils.json_to_sheet(rows);
+  ws['!cols']=[{wch:22},{wch:18},{wch:16},{wch:8},{wch:10},{wch:12},{wch:14},{wch:10}];
+  XLSX.utils.book_append_sheet(wb,ws,'All Entries');
+  const byDate={};data.forEach(e=>{if(!byDate[e.date])byDate[e.date]=[];byDate[e.date].push(e)});
+  const sumRows=Object.keys(byDate).sort((a,b)=>b.localeCompare(a)).map(d=>{
+    const r=byDate[d];const p=r.filter(x=>x.status==='paid').reduce((s,x)=>s+x.amount,0);const u=r.filter(x=>x.status==='unpaid').reduce((s,x)=>s+x.amount,0);
+    const vendorNames=[...new Set(r.map(x=>x.vendorName))].join(', ');
+    const itemNames=[...new Set(r.map(x=>x.itemName))].join(', ');
+    return{'Date':fmtD(d),'Vendors':vendorNames,'Items':itemNames,'Entries':r.length,'Paid (₹)':+p.toFixed(2),'Unpaid (₹)':+u.toFixed(2),'Total (₹)':+(p+u).toFixed(2)};
+  });
+  const ws2=XLSX.utils.json_to_sheet(sumRows);
+  ws2['!cols']=[{wch:22},{wch:22},{wch:22},{wch:8},{wch:14},{wch:14},{wch:14}];
+  XLSX.utils.book_append_sheet(wb,ws2,'Date Summary');
+  XLSX.writeFile(wb,'VendorBook_'+new Date().toISOString().slice(0,10)+'.xlsx');
+  toast('Excel exported');
+}
+
+function exportPDF(mode){
+  if(typeof window.jspdf==='undefined'){toast('PDF loading, try again');return}
+  const data=getExportData(mode);
+  if(!data.length){toast('No data to export');return}
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  doc.setFontSize(15);doc.setTextColor(10,61,107);
+  doc.text('VendorBook — Purchase Report',14,15);
+  doc.setFontSize(8);doc.setTextColor(100,100,100);
+  doc.text('Exported: '+new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),14,21);
+  const tp=data.filter(e=>e.status==='paid').reduce((s,e)=>s+e.amount,0);
+  const tu=data.filter(e=>e.status==='unpaid').reduce((s,e)=>s+e.amount,0);
+  doc.setFontSize(8);doc.setTextColor(24,95,165);
+  doc.text('Total: ₹'+(tp+tu).toFixed(2)+'  |  Paid: ₹'+tp.toFixed(2)+'  |  Unpaid: ₹'+tu.toFixed(2),14,27);
+  const rows=data.sort((a,b)=>b.date.localeCompare(a.date)).map(e=>[fmtD(e.date),e.vendorName,e.itemName,e.itemUnit||'-',e.qty||'-',e.rate?'₹'+e.rate.toFixed(2):'-','₹'+e.amount.toFixed(2),e.status==='paid'?'Paid':'Unpaid']);
+  doc.autoTable({startY:31,head:[['Date','Vendor','Item','Unit','Qty','Rate','Amount','Status']],body:rows,styles:{fontSize:7,cellPadding:2.5},headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[240,246,252]},columnStyles:{4:{halign:'right'},5:{halign:'right'},6:{halign:'right'}}});
+  doc.addPage();
+  doc.setFontSize(13);doc.setTextColor(10,61,107);doc.text('Date-wise Summary',14,15);
+  const byDate={};data.forEach(e=>{if(!byDate[e.date])byDate[e.date]=[];byDate[e.date].push(e)});
+  const sumRows=Object.keys(byDate).sort((a,b)=>b.localeCompare(a)).map(d=>{
+    const r=byDate[d];const p=r.filter(x=>x.status==='paid').reduce((s,x)=>s+x.amount,0);const u=r.filter(x=>x.status==='unpaid').reduce((s,x)=>s+x.amount,0);
+    const vn=[...new Set(r.map(x=>x.vendorName))].join(', ');
+    const itn=[...new Set(r.map(x=>x.itemName))].join(', ');
+    return[fmtD(d),vn,itn,r.length,'₹'+p.toFixed(2),'₹'+u.toFixed(2),'₹'+(p+u).toFixed(2)];
+  });
+  doc.autoTable({startY:20,head:[['Date','Vendors','Items','Entries','Paid','Unpaid','Total']],body:sumRows,styles:{fontSize:7,cellPadding:2.5},headStyles:{fillColor:[24,95,165],textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[240,246,252]},columnStyles:{3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'}}});
+  doc.save('VendorBook_'+new Date().toISOString().slice(0,10)+'.pdf');
+  toast('PDF exported');
+}
+
+function renderAll(){populateDDs();renderEntries();renderVendors();renderItems();renderLedger();}
+document.getElementById('inp-date').value=new Date().toISOString().split('T')[0];
+renderAll();
+</script>
